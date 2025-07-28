@@ -1,0 +1,17 @@
+<h2>Contact Form Submission</h2>
+
+<p><b>Type:</b> {{ inquiry_type }}</p>
+<p><b>Name:</b> {{ name }}</p>
+<p><b>Email:</b> {{ email }}</p>
+<p><b>Message:</b><br>{{ content }}</p>
+
+{% if inquiry_type == 'quote' %}
+    <hr>
+    <p><b>Dispatch Country:</b> {{ dispatch_country }}</p>
+    <p><b>Destination Country:</b> {{ destination_country }}</p>
+    <p><b>Cargo Description:</b><br>{{ cargo_description }}</p>
+    <p><b>Weight:</b> {{ cargo_weight }} {{ weight_unit }}</p>
+    <p><b>Size (L×W×H in cm):</b> {{ cargo_size_l }} × {{ cargo_size_w }} × {{ cargo_size_h }}</p>
+    <p><b>Hazardous:</b> {{ hazardous }}</p>
+    <p><b>Customs & Delivery Details:</b><br>{{ customs_clearance }}</p>
+{% endif %}

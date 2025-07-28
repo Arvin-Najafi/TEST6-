@@ -1,0 +1,21 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual environment
+venv/
+env/
+
+# Django static files and media (if generated)
+staticfiles/
+media/
+
+# VSCode settings (if you're using it)
+.vscode/
+
+# Environment variables (like secrets)
+.env
+
+# macOS system files
+.DS_Store

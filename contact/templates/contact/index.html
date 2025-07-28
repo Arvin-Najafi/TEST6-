@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+</head>
+<body>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" action=".">
+        {% csrf_token %}
+
+        <p>{{ form.inquiry_type.label }}<br> {{ form.inquiry_type }}</p>
+
+        <p>{{ form.name.label_tag }} {{ form.name }}</p>
+        <p>{{ form.email.label_tag }} {{ form.email }}</p>
+        <p>{{ form.content.label_tag }} {{ form.content }}</p>
+
+        <div id="quote-fields" style="display: none;">
+            <p>{{ form.dispatch_country.label_tag }} {{ form.dispatch_country }}</p>
+            <p>{{ form.destination_country.label_tag }} {{ form.destination_country }}</p>
+            <p>{{ form.cargo_description.label_tag }} {{ form.cargo_description }}</p>
+            <p>
+                {{ form.cargo_weight.label_tag }} {{ form.cargo_weight }}
+                {{ form.weight_unit.label_tag }} {{ form.weight_unit }}
+            </p>
+            <p>{{ form.cargo_size_l.label_tag }} {{ form.cargo_size_l }}</p>
+            <p>{{ form.cargo_size_w.label_tag }} {{ form.cargo_size_w }}</p>
+            <p>{{ form.cargo_size_h.label_tag }} {{ form.cargo_size_h }}</p>
+            <p>{{ form.hazardous.label_tag }} {{ form.hazardous }}</p>
+            <p>{{ form.customs_clearance.label_tag }} {{ form.customs_clearance }}</p>
+        </div>
+
+        <button type="submit">Send</button>
+    </form>
+
+    <script>
+        const radioButtons = document.querySelectorAll('input[name="inquiry_type"]');
+        const quoteFields = document.getElementById('quote-fields');
+
+        function toggleQuoteFields() {
+            const selected = document.querySelector('input[name="inquiry_type"]:checked');
+            if (selected && selected.value === 'quote') {
+                quoteFields.style.display = 'block';
+            } else {
+                quoteFields.style.display = 'none';
+            }
+        }
+
+        radioButtons.forEach(rb => rb.addEventListener('change', toggleQuoteFields));
+        toggleQuoteFields();  // trigger on load
+    </script>
+
+</body>
+</html>
