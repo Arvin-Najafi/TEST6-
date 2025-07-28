@@ -1,0 +1,31 @@
+.heroTextContainer {
+  position: absolute;
+  top: 200px;
+  left: 60px;
+  z-index: 1;
+  color: white;
+  display: flex;
+  flex-direction: column;
+
+  /* To reduce space, use a small positive value or 0 */
+  gap: 4px; /* or 0px if you want no space at all */
+}
+
+.heroLine {
+  font-size: 64px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+  padding: 8px 16px;
+}
+
+.heroHighlight {
+  color: #ffcc00;
+  font-weight: 900;
+}
+
+/* Optional spacing if button needs margin */
+.heroTextContainer .quoteBtn {
+  margin-top: 24px;
+  align-self: flex-start;
+}
